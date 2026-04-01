@@ -1,0 +1,282 @@
+{
+  "client": {
+    "name": "Golalita",
+    "full_name": "Golalita",
+    "targets": [
+      "www.golalita.com"
+    ],
+    "contact_email": "",
+    "notes": "",
+    "created": "2026-03-09T08:18:20.116791",
+    "last_audit": "2026-03-09T08:23:09.338060"
+  },
+  "audit_start": "2026-03-09T08:26:05.040386",
+  "audit_end": "2026-03-09T08:30:28.913906",
+  "targets": [
+    "www.golalita.com"
+  ],
+  "modules_run": [
+    "web"
+  ],
+  "findings": {
+    "web": {
+      "module": "web",
+      "timestamp": "2026-03-09T08:26:05.058725",
+      "issues": [
+        {
+          "severity": "high",
+          "title": "Missing Security Header: Strict-Transport-Security",
+          "description": "https://www.golalita.com is missing the 'Strict-Transport-Security' HTTP response header. HSTS not set - site vulnerable to SSL stripping attacks",
+          "target": "https://www.golalita.com",
+          "remediation": "Add: Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
+          "cvss": 7.0,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "high",
+          "title": "Missing Security Header: Content-Security-Policy",
+          "description": "https://www.golalita.com is missing the 'Content-Security-Policy' HTTP response header. CSP missing - increases XSS risk",
+          "target": "https://www.golalita.com",
+          "remediation": "Implement a CSP policy. Start with: Content-Security-Policy: default-src 'self'",
+          "cvss": 7.0,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing Security Header: X-Frame-Options",
+          "description": "https://www.golalita.com is missing the 'X-Frame-Options' HTTP response header. Clickjacking protection missing",
+          "target": "https://www.golalita.com",
+          "remediation": "Add: X-Frame-Options: DENY or SAMEORIGIN",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing Security Header: X-Content-Type-Options",
+          "description": "https://www.golalita.com is missing the 'X-Content-Type-Options' HTTP response header. MIME sniffing protection missing",
+          "target": "https://www.golalita.com",
+          "remediation": "Add: X-Content-Type-Options: nosniff",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Missing Security Header: Referrer-Policy",
+          "description": "https://www.golalita.com is missing the 'Referrer-Policy' HTTP response header. Referrer-Policy not set",
+          "target": "https://www.golalita.com",
+          "remediation": "Add: Referrer-Policy: strict-origin-when-cross-origin",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Missing Security Header: Permissions-Policy",
+          "description": "https://www.golalita.com is missing the 'Permissions-Policy' HTTP response header. Permissions-Policy not set",
+          "target": "https://www.golalita.com",
+          "remediation": "Add: Permissions-Policy: geolocation=(), microphone=(), camera=()",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Missing Security Header: X-XSS-Protection",
+          "description": "https://www.golalita.com is missing the 'X-XSS-Protection' HTTP response header. Legacy XSS protection header missing",
+          "target": "https://www.golalita.com",
+          "remediation": "Add: X-XSS-Protection: 1; mode=block (legacy support)",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "info",
+          "title": "Sensitive Path Accessible: /robots.txt",
+          "description": "https://www.golalita.com/robots.txt returned HTTP 200. robots.txt can reveal hidden paths",
+          "target": "https://www.golalita.com",
+          "path": "/robots.txt",
+          "status_code": 200,
+          "remediation": "Restrict access to '/robots.txt' via web server config or .htaccess rules.",
+          "cvss": 0.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Sensitive Path Accessible: /api/swagger.json",
+          "description": "https://www.golalita.com/api/swagger.json returned HTTP 200. Swagger/OpenAPI spec exposed publicly",
+          "target": "https://www.golalita.com",
+          "path": "/api/swagger.json",
+          "status_code": 200,
+          "remediation": "Restrict access to '/api/swagger.json' via web server config or .htaccess rules.",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "info",
+          "title": "Sensitive Path Accessible: /api/v1/",
+          "description": "https://www.golalita.com/api/v1/ returned HTTP 200. API endpoint discovered",
+          "target": "https://www.golalita.com",
+          "path": "/api/v1/",
+          "status_code": 200,
+          "remediation": "Restrict access to '/api/v1/' via web server config or .htaccess rules.",
+          "cvss": 0.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        }
+      ],
+      "web_targets": [
+        {
+          "url": "https://www.golalita.com",
+          "findings": {
+            "url": "https://www.golalita.com",
+            "issues": [
+              {
+                "severity": "high",
+                "title": "Missing Security Header: Strict-Transport-Security",
+                "description": "https://www.golalita.com is missing the 'Strict-Transport-Security' HTTP response header. HSTS not set - site vulnerable to SSL stripping attacks",
+                "target": "https://www.golalita.com",
+                "remediation": "Add: Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
+                "cvss": 7.0,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "high",
+                "title": "Missing Security Header: Content-Security-Policy",
+                "description": "https://www.golalita.com is missing the 'Content-Security-Policy' HTTP response header. CSP missing - increases XSS risk",
+                "target": "https://www.golalita.com",
+                "remediation": "Implement a CSP policy. Start with: Content-Security-Policy: default-src 'self'",
+                "cvss": 7.0,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Missing Security Header: X-Frame-Options",
+                "description": "https://www.golalita.com is missing the 'X-Frame-Options' HTTP response header. Clickjacking protection missing",
+                "target": "https://www.golalita.com",
+                "remediation": "Add: X-Frame-Options: DENY or SAMEORIGIN",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Missing Security Header: X-Content-Type-Options",
+                "description": "https://www.golalita.com is missing the 'X-Content-Type-Options' HTTP response header. MIME sniffing protection missing",
+                "target": "https://www.golalita.com",
+                "remediation": "Add: X-Content-Type-Options: nosniff",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Missing Security Header: Referrer-Policy",
+                "description": "https://www.golalita.com is missing the 'Referrer-Policy' HTTP response header. Referrer-Policy not set",
+                "target": "https://www.golalita.com",
+                "remediation": "Add: Referrer-Policy: strict-origin-when-cross-origin",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Missing Security Header: Permissions-Policy",
+                "description": "https://www.golalita.com is missing the 'Permissions-Policy' HTTP response header. Permissions-Policy not set",
+                "target": "https://www.golalita.com",
+                "remediation": "Add: Permissions-Policy: geolocation=(), microphone=(), camera=()",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Missing Security Header: X-XSS-Protection",
+                "description": "https://www.golalita.com is missing the 'X-XSS-Protection' HTTP response header. Legacy XSS protection header missing",
+                "target": "https://www.golalita.com",
+                "remediation": "Add: X-XSS-Protection: 1; mode=block (legacy support)",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "info",
+                "title": "Sensitive Path Accessible: /robots.txt",
+                "description": "https://www.golalita.com/robots.txt returned HTTP 200. robots.txt can reveal hidden paths",
+                "target": "https://www.golalita.com",
+                "path": "/robots.txt",
+                "status_code": 200,
+                "remediation": "Restrict access to '/robots.txt' via web server config or .htaccess rules.",
+                "cvss": 0.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Sensitive Path Accessible: /api/swagger.json",
+                "description": "https://www.golalita.com/api/swagger.json returned HTTP 200. Swagger/OpenAPI spec exposed publicly",
+                "target": "https://www.golalita.com",
+                "path": "/api/swagger.json",
+                "status_code": 200,
+                "remediation": "Restrict access to '/api/swagger.json' via web server config or .htaccess rules.",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "info",
+                "title": "Sensitive Path Accessible: /api/v1/",
+                "description": "https://www.golalita.com/api/v1/ returned HTTP 200. API endpoint discovered",
+                "target": "https://www.golalita.com",
+                "path": "/api/v1/",
+                "status_code": 200,
+                "remediation": "Restrict access to '/api/v1/' via web server config or .htaccess rules.",
+                "cvss": 0.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              }
+            ]
+          }
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "summary": {
+    "critical": 0,
+    "high": 2,
+    "medium": 3,
+    "low": 3,
+    "info": 2,
+    "total": 10
+  },
+  "errors": [],
+  "duration_seconds": 263
+}

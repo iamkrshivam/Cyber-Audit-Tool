@@ -1,0 +1,48 @@
+general:
+  project_root: .
+  clients_dir: clients
+  reports_dir: reports
+  logs_dir: logs
+  max_threads: 10
+  timeout: 300
+
+scan:
+  nmap_args: -sV -sC --open
+  nmap_timing: T4
+  port_range: 1-10000
+  web_scan_depth: 3
+  max_urls: 500
+  ssl_check: true
+  headers_check: true
+  follow_redirects: true
+  user_agent: CyberAudit-Pro/1.0
+
+reporting:
+  company_name: CyberAudit Pro
+  company_logo: ''
+  include_remediation: true
+  include_cvss: true
+  watermark: false
+  pdf_engine: weasyprint
+
+email:
+  enabled: false
+  smtp_host: smtp.gmail.com
+  smtp_port: 587
+  smtp_user: ''
+  smtp_password: ''
+  from_address: ''
+  use_tls: true
+
+thresholds:
+  critical_cvss: 9.0
+  high_cvss: 7.0
+  medium_cvss: 4.0
+  low_cvss: 0.1
+
+modules:
+  network: true
+  web: true
+  host: true
+  credentials: true
+  cloud: false

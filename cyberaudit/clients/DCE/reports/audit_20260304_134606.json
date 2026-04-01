@@ -1,0 +1,454 @@
+{
+  "client": {
+    "name": "DCE",
+    "full_name": "Darbhanga College Of Engineering",
+    "targets": [
+      "dce-darbhanga.org"
+    ],
+    "contact_email": "",
+    "notes": "",
+    "created": "2026-03-04T13:41:20.775167",
+    "last_audit": null
+  },
+  "audit_start": "2026-03-04T13:42:06.990330",
+  "audit_end": "2026-03-04T13:46:06.390948",
+  "targets": [
+    "dce-darbhanga.org"
+  ],
+  "modules_run": [
+    "web"
+  ],
+  "findings": {
+    "web": {
+      "module": "web",
+      "timestamp": "2026-03-04T13:42:07.045808",
+      "issues": [
+        {
+          "severity": "high",
+          "title": "Missing Security Header: Strict-Transport-Security",
+          "description": "https://dce-darbhanga.org is missing the 'Strict-Transport-Security' HTTP response header. HSTS not set - site vulnerable to SSL stripping attacks",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Add: Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
+          "cvss": 7.0,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "high",
+          "title": "Missing Security Header: Content-Security-Policy",
+          "description": "https://dce-darbhanga.org is missing the 'Content-Security-Policy' HTTP response header. CSP missing - increases XSS risk",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Implement a CSP policy. Start with: Content-Security-Policy: default-src 'self'",
+          "cvss": 7.0,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing Security Header: X-Frame-Options",
+          "description": "https://dce-darbhanga.org is missing the 'X-Frame-Options' HTTP response header. Clickjacking protection missing",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Add: X-Frame-Options: DENY or SAMEORIGIN",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Missing Security Header: X-Content-Type-Options",
+          "description": "https://dce-darbhanga.org is missing the 'X-Content-Type-Options' HTTP response header. MIME sniffing protection missing",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Add: X-Content-Type-Options: nosniff",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Missing Security Header: Referrer-Policy",
+          "description": "https://dce-darbhanga.org is missing the 'Referrer-Policy' HTTP response header. Referrer-Policy not set",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Add: Referrer-Policy: strict-origin-when-cross-origin",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Missing Security Header: Permissions-Policy",
+          "description": "https://dce-darbhanga.org is missing the 'Permissions-Policy' HTTP response header. Permissions-Policy not set",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Add: Permissions-Policy: geolocation=(), microphone=(), camera=()",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Missing Security Header: X-XSS-Protection",
+          "description": "https://dce-darbhanga.org is missing the 'X-XSS-Protection' HTTP response header. Legacy XSS protection header missing",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Add: X-XSS-Protection: 1; mode=block (legacy support)",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Information Disclosure via Header: Server",
+          "description": "https://dce-darbhanga.org exposes 'Server: cloudflare'. Server header reveals software version",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Remove or obscure the 'Server' response header in your web server config.",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control / Info Disclosure",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Potential Git Exposure (403): /.git/HEAD",
+          "description": "https://dce-darbhanga.org/.git/HEAD returned 403. The .git directory may exist but be access-restricted.",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Remove the .git directory from web root entirely.",
+          "cvss": 5.0,
+          "module": "web",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Sensitive Path Accessible: /wp-admin/",
+          "description": "https://dce-darbhanga.org/wp-admin/ returned HTTP 200. WordPress admin panel exposed",
+          "target": "https://dce-darbhanga.org",
+          "path": "/wp-admin/",
+          "status_code": 200,
+          "remediation": "Restrict access to '/wp-admin/' via web server config or .htaccess rules.",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Sensitive Path Accessible: /admin/",
+          "description": "https://dce-darbhanga.org/admin/ returned HTTP 200. Admin panel path exposed",
+          "target": "https://dce-darbhanga.org",
+          "path": "/admin/",
+          "status_code": 200,
+          "remediation": "Restrict access to '/admin/' via web server config or .htaccess rules.",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "info",
+          "title": "Sensitive Path Accessible: /robots.txt",
+          "description": "https://dce-darbhanga.org/robots.txt returned HTTP 200. robots.txt can reveal hidden paths",
+          "target": "https://dce-darbhanga.org",
+          "path": "/robots.txt",
+          "status_code": 200,
+          "remediation": "Restrict access to '/robots.txt' via web server config or .htaccess rules.",
+          "cvss": 0.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Sensitive Path Accessible: /crossdomain.xml",
+          "description": "https://dce-darbhanga.org/crossdomain.xml returned HTTP 200. Flash cross-domain policy file present",
+          "target": "https://dce-darbhanga.org",
+          "path": "/crossdomain.xml",
+          "status_code": 200,
+          "remediation": "Restrict access to '/crossdomain.xml' via web server config or .htaccess rules.",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "critical",
+          "title": "SSLv2 Enabled",
+          "description": "SSLv2 is enabled on dce-darbhanga.org. This protocol is completely broken.",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Disable SSLv2 immediately.",
+          "cvss": 9.8,
+          "module": "web",
+          "_module": "web"
+        },
+        {
+          "severity": "critical",
+          "title": "Heartbleed (CVE-2014-0160) Detected",
+          "description": "dce-darbhanga.org is vulnerable to Heartbleed.",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Upgrade OpenSSL immediately and rotate all certificates and private keys.",
+          "cvss": 9.8,
+          "module": "web",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Cookie Missing Secure Flag",
+          "description": "A cookie at https://dce-darbhanga.org is missing the 'Secure' flag. It may be transmitted over HTTP.",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Set the 'Secure' flag on all cookies to ensure they are only sent over HTTPS.",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Cookie Missing HttpOnly Flag",
+          "description": "A cookie at https://dce-darbhanga.org is missing the 'HttpOnly' flag, making it accessible to JavaScript (XSS risk).",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Set the 'HttpOnly' flag on session cookies to prevent JavaScript access.",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A03: Injection / XSS",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Cookie Missing SameSite Attribute",
+          "description": "Cookie at https://dce-darbhanga.org missing 'SameSite' attribute, potentially enabling CSRF attacks.",
+          "target": "https://dce-darbhanga.org",
+          "remediation": "Set 'SameSite=Strict' or 'SameSite=Lax' on cookies to prevent CSRF.",
+          "cvss": 4.3,
+          "module": "web",
+          "_module": "web"
+        }
+      ],
+      "web_targets": [
+        {
+          "url": "https://dce-darbhanga.org",
+          "findings": {
+            "url": "https://dce-darbhanga.org",
+            "issues": [
+              {
+                "severity": "high",
+                "title": "Missing Security Header: Strict-Transport-Security",
+                "description": "https://dce-darbhanga.org is missing the 'Strict-Transport-Security' HTTP response header. HSTS not set - site vulnerable to SSL stripping attacks",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Add: Strict-Transport-Security: max-age=31536000; includeSubDomains; preload",
+                "cvss": 7.0,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "high",
+                "title": "Missing Security Header: Content-Security-Policy",
+                "description": "https://dce-darbhanga.org is missing the 'Content-Security-Policy' HTTP response header. CSP missing - increases XSS risk",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Implement a CSP policy. Start with: Content-Security-Policy: default-src 'self'",
+                "cvss": 7.0,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Missing Security Header: X-Frame-Options",
+                "description": "https://dce-darbhanga.org is missing the 'X-Frame-Options' HTTP response header. Clickjacking protection missing",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Add: X-Frame-Options: DENY or SAMEORIGIN",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Missing Security Header: X-Content-Type-Options",
+                "description": "https://dce-darbhanga.org is missing the 'X-Content-Type-Options' HTTP response header. MIME sniffing protection missing",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Add: X-Content-Type-Options: nosniff",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Missing Security Header: Referrer-Policy",
+                "description": "https://dce-darbhanga.org is missing the 'Referrer-Policy' HTTP response header. Referrer-Policy not set",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Add: Referrer-Policy: strict-origin-when-cross-origin",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Missing Security Header: Permissions-Policy",
+                "description": "https://dce-darbhanga.org is missing the 'Permissions-Policy' HTTP response header. Permissions-Policy not set",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Add: Permissions-Policy: geolocation=(), microphone=(), camera=()",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Missing Security Header: X-XSS-Protection",
+                "description": "https://dce-darbhanga.org is missing the 'X-XSS-Protection' HTTP response header. Legacy XSS protection header missing",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Add: X-XSS-Protection: 1; mode=block (legacy support)",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Information Disclosure via Header: Server",
+                "description": "https://dce-darbhanga.org exposes 'Server: cloudflare'. Server header reveals software version",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Remove or obscure the 'Server' response header in your web server config.",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control / Info Disclosure",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Potential Git Exposure (403): /.git/HEAD",
+                "description": "https://dce-darbhanga.org/.git/HEAD returned 403. The .git directory may exist but be access-restricted.",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Remove the .git directory from web root entirely.",
+                "cvss": 5.0,
+                "module": "web",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Sensitive Path Accessible: /wp-admin/",
+                "description": "https://dce-darbhanga.org/wp-admin/ returned HTTP 200. WordPress admin panel exposed",
+                "target": "https://dce-darbhanga.org",
+                "path": "/wp-admin/",
+                "status_code": 200,
+                "remediation": "Restrict access to '/wp-admin/' via web server config or .htaccess rules.",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Sensitive Path Accessible: /admin/",
+                "description": "https://dce-darbhanga.org/admin/ returned HTTP 200. Admin panel path exposed",
+                "target": "https://dce-darbhanga.org",
+                "path": "/admin/",
+                "status_code": 200,
+                "remediation": "Restrict access to '/admin/' via web server config or .htaccess rules.",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "info",
+                "title": "Sensitive Path Accessible: /robots.txt",
+                "description": "https://dce-darbhanga.org/robots.txt returned HTTP 200. robots.txt can reveal hidden paths",
+                "target": "https://dce-darbhanga.org",
+                "path": "/robots.txt",
+                "status_code": 200,
+                "remediation": "Restrict access to '/robots.txt' via web server config or .htaccess rules.",
+                "cvss": 0.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Sensitive Path Accessible: /crossdomain.xml",
+                "description": "https://dce-darbhanga.org/crossdomain.xml returned HTTP 200. Flash cross-domain policy file present",
+                "target": "https://dce-darbhanga.org",
+                "path": "/crossdomain.xml",
+                "status_code": 200,
+                "remediation": "Restrict access to '/crossdomain.xml' via web server config or .htaccess rules.",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "critical",
+                "title": "SSLv2 Enabled",
+                "description": "SSLv2 is enabled on dce-darbhanga.org. This protocol is completely broken.",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Disable SSLv2 immediately.",
+                "cvss": 9.8,
+                "module": "web",
+                "_module": "web"
+              },
+              {
+                "severity": "critical",
+                "title": "Heartbleed (CVE-2014-0160) Detected",
+                "description": "dce-darbhanga.org is vulnerable to Heartbleed.",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Upgrade OpenSSL immediately and rotate all certificates and private keys.",
+                "cvss": 9.8,
+                "module": "web",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Cookie Missing Secure Flag",
+                "description": "A cookie at https://dce-darbhanga.org is missing the 'Secure' flag. It may be transmitted over HTTP.",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Set the 'Secure' flag on all cookies to ensure they are only sent over HTTPS.",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Cookie Missing HttpOnly Flag",
+                "description": "A cookie at https://dce-darbhanga.org is missing the 'HttpOnly' flag, making it accessible to JavaScript (XSS risk).",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Set the 'HttpOnly' flag on session cookies to prevent JavaScript access.",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A03: Injection / XSS",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Cookie Missing SameSite Attribute",
+                "description": "Cookie at https://dce-darbhanga.org missing 'SameSite' attribute, potentially enabling CSRF attacks.",
+                "target": "https://dce-darbhanga.org",
+                "remediation": "Set 'SameSite=Strict' or 'SameSite=Lax' on cookies to prevent CSRF.",
+                "cvss": 4.3,
+                "module": "web",
+                "_module": "web"
+              }
+            ]
+          }
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "summary": {
+    "critical": 2,
+    "high": 2,
+    "medium": 7,
+    "low": 6,
+    "info": 1,
+    "total": 18
+  },
+  "errors": [],
+  "duration_seconds": 239
+}

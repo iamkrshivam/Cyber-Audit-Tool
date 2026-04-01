@@ -1,0 +1,536 @@
+{
+  "client": {
+    "name": "uptoskills",
+    "full_name": "uptoskills",
+    "targets": [
+      "185.131.53.20"
+    ],
+    "contact_email": "",
+    "notes": "",
+    "created": "2026-03-03T14:11:07.022475",
+    "last_audit": null
+  },
+  "audit_start": "2026-03-03T14:17:36.307281",
+  "audit_end": "2026-03-03T14:21:43.061979",
+  "targets": [
+    "185.131.53.20"
+  ],
+  "modules_run": [
+    "web"
+  ],
+  "findings": {
+    "web": {
+      "module": "web",
+      "timestamp": "2026-03-03T14:17:36.328701",
+      "issues": [
+        {
+          "severity": "high",
+          "title": "Missing Security Header: Content-Security-Policy",
+          "description": "https://185.131.53.20 is missing the 'Content-Security-Policy' HTTP response header. CSP missing - increases XSS risk",
+          "target": "https://185.131.53.20",
+          "remediation": "Implement a CSP policy. Start with: Content-Security-Policy: default-src 'self'",
+          "cvss": 7.0,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Missing Security Header: Permissions-Policy",
+          "description": "https://185.131.53.20 is missing the 'Permissions-Policy' HTTP response header. Permissions-Policy not set",
+          "target": "https://185.131.53.20",
+          "remediation": "Add: Permissions-Policy: geolocation=(), microphone=(), camera=()",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Missing Security Header: X-XSS-Protection",
+          "description": "https://185.131.53.20 is missing the 'X-XSS-Protection' HTTP response header. Legacy XSS protection header missing",
+          "target": "https://185.131.53.20",
+          "remediation": "Add: X-XSS-Protection: 1; mode=block (legacy support)",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A05: Security Misconfiguration",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Information Disclosure via Header: Server",
+          "description": "https://185.131.53.20 exposes 'Server: nginx/1.18.0 (Ubuntu)'. Server header reveals software version",
+          "target": "https://185.131.53.20",
+          "remediation": "Remove or obscure the 'Server' response header in your web server config.",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control / Info Disclosure",
+          "_module": "web"
+        },
+        {
+          "severity": "high",
+          "title": "Invalid or Self-Signed SSL Certificate",
+          "description": "185.131.53.20 has an invalid or self-signed SSL certificate. Browsers will show security warnings.",
+          "target": "https://185.131.53.20",
+          "remediation": "Install a valid SSL certificate from a trusted Certificate Authority (e.g., Let's Encrypt).",
+          "cvss": 7.0,
+          "module": "web",
+          "_module": "web"
+        },
+        {
+          "severity": "critical",
+          "title": "Sensitive Path Accessible: /.git/HEAD",
+          "description": "https://185.131.53.20/.git/HEAD returned HTTP 200. Git repository exposed - source code may be accessible",
+          "target": "https://185.131.53.20",
+          "path": "/.git/HEAD",
+          "status_code": 200,
+          "remediation": "Restrict access to '/.git/HEAD' via web server config or .htaccess rules.",
+          "cvss": 9.5,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "critical",
+          "title": "Sensitive Path Accessible: /.env",
+          "description": "https://185.131.53.20/.env returned HTTP 200. .env file exposed - may contain credentials and API keys",
+          "target": "https://185.131.53.20",
+          "path": "/.env",
+          "status_code": 200,
+          "remediation": "Restrict access to '/.env' via web server config or .htaccess rules.",
+          "cvss": 9.5,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Sensitive Path Accessible: /wp-admin/",
+          "description": "https://185.131.53.20/wp-admin/ returned HTTP 200. WordPress admin panel exposed",
+          "target": "https://185.131.53.20",
+          "path": "/wp-admin/",
+          "status_code": 200,
+          "remediation": "Restrict access to '/wp-admin/' via web server config or .htaccess rules.",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Sensitive Path Accessible: /admin/",
+          "description": "https://185.131.53.20/admin/ returned HTTP 200. Admin panel path exposed",
+          "target": "https://185.131.53.20",
+          "path": "/admin/",
+          "status_code": 200,
+          "remediation": "Restrict access to '/admin/' via web server config or .htaccess rules.",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "high",
+          "title": "Sensitive Path Accessible: /phpmyadmin/",
+          "description": "https://185.131.53.20/phpmyadmin/ returned HTTP 200. phpMyAdmin exposed to public",
+          "target": "https://185.131.53.20",
+          "path": "/phpmyadmin/",
+          "status_code": 200,
+          "remediation": "Restrict access to '/phpmyadmin/' via web server config or .htaccess rules.",
+          "cvss": 7.5,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "high",
+          "title": "Sensitive Path Accessible: /backup/",
+          "description": "https://185.131.53.20/backup/ returned HTTP 200. Backup directory may be publicly accessible",
+          "target": "https://185.131.53.20",
+          "path": "/backup/",
+          "status_code": 200,
+          "remediation": "Restrict access to '/backup/' via web server config or .htaccess rules.",
+          "cvss": 7.5,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Sensitive Path Accessible: /.htaccess",
+          "description": "https://185.131.53.20/.htaccess returned HTTP 200. Apache config file accessible",
+          "target": "https://185.131.53.20",
+          "path": "/.htaccess",
+          "status_code": 200,
+          "remediation": "Restrict access to '/.htaccess' via web server config or .htaccess rules.",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "high",
+          "title": "Sensitive Path Accessible: /config.php",
+          "description": "https://185.131.53.20/config.php returned HTTP 200. Configuration file may be publicly accessible",
+          "target": "https://185.131.53.20",
+          "path": "/config.php",
+          "status_code": 200,
+          "remediation": "Restrict access to '/config.php' via web server config or .htaccess rules.",
+          "cvss": 7.5,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "medium",
+          "title": "Sensitive Path Accessible: /server-status",
+          "description": "https://185.131.53.20/server-status returned HTTP 200. Apache server-status exposed",
+          "target": "https://185.131.53.20",
+          "path": "/server-status",
+          "status_code": 200,
+          "remediation": "Restrict access to '/server-status' via web server config or .htaccess rules.",
+          "cvss": 5.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "info",
+          "title": "Sensitive Path Accessible: /robots.txt",
+          "description": "https://185.131.53.20/robots.txt returned HTTP 200. robots.txt can reveal hidden paths",
+          "target": "https://185.131.53.20",
+          "path": "/robots.txt",
+          "status_code": 200,
+          "remediation": "Restrict access to '/robots.txt' via web server config or .htaccess rules.",
+          "cvss": 0.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Sensitive Path Accessible: /.DS_Store",
+          "description": "https://185.131.53.20/.DS_Store returned HTTP 200. macOS DS_Store file leaks directory structure",
+          "target": "https://185.131.53.20",
+          "path": "/.DS_Store",
+          "status_code": 200,
+          "remediation": "Restrict access to '/.DS_Store' via web server config or .htaccess rules.",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "low",
+          "title": "Sensitive Path Accessible: /crossdomain.xml",
+          "description": "https://185.131.53.20/crossdomain.xml returned HTTP 200. Flash cross-domain policy file present",
+          "target": "https://185.131.53.20",
+          "path": "/crossdomain.xml",
+          "status_code": 200,
+          "remediation": "Restrict access to '/crossdomain.xml' via web server config or .htaccess rules.",
+          "cvss": 2.5,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "info",
+          "title": "Sensitive Path Accessible: /api/v1/",
+          "description": "https://185.131.53.20/api/v1/ returned HTTP 200. API endpoint discovered",
+          "target": "https://185.131.53.20",
+          "path": "/api/v1/",
+          "status_code": 200,
+          "remediation": "Restrict access to '/api/v1/' via web server config or .htaccess rules.",
+          "cvss": 0.0,
+          "module": "web",
+          "category": "OWASP A01: Broken Access Control",
+          "_module": "web"
+        },
+        {
+          "severity": "critical",
+          "title": "SSLv2 Enabled",
+          "description": "SSLv2 is enabled on 185.131.53.20. This protocol is completely broken.",
+          "target": "https://185.131.53.20",
+          "remediation": "Disable SSLv2 immediately.",
+          "cvss": 9.8,
+          "module": "web",
+          "_module": "web"
+        },
+        {
+          "severity": "critical",
+          "title": "Heartbleed (CVE-2014-0160) Detected",
+          "description": "185.131.53.20 is vulnerable to Heartbleed.",
+          "target": "https://185.131.53.20",
+          "remediation": "Upgrade OpenSSL immediately and rotate all certificates and private keys.",
+          "cvss": 9.8,
+          "module": "web",
+          "_module": "web"
+        }
+      ],
+      "web_targets": [
+        {
+          "url": "https://185.131.53.20",
+          "findings": {
+            "url": "https://185.131.53.20",
+            "issues": [
+              {
+                "severity": "high",
+                "title": "Missing Security Header: Content-Security-Policy",
+                "description": "https://185.131.53.20 is missing the 'Content-Security-Policy' HTTP response header. CSP missing - increases XSS risk",
+                "target": "https://185.131.53.20",
+                "remediation": "Implement a CSP policy. Start with: Content-Security-Policy: default-src 'self'",
+                "cvss": 7.0,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Missing Security Header: Permissions-Policy",
+                "description": "https://185.131.53.20 is missing the 'Permissions-Policy' HTTP response header. Permissions-Policy not set",
+                "target": "https://185.131.53.20",
+                "remediation": "Add: Permissions-Policy: geolocation=(), microphone=(), camera=()",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Missing Security Header: X-XSS-Protection",
+                "description": "https://185.131.53.20 is missing the 'X-XSS-Protection' HTTP response header. Legacy XSS protection header missing",
+                "target": "https://185.131.53.20",
+                "remediation": "Add: X-XSS-Protection: 1; mode=block (legacy support)",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A05: Security Misconfiguration",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Information Disclosure via Header: Server",
+                "description": "https://185.131.53.20 exposes 'Server: nginx/1.18.0 (Ubuntu)'. Server header reveals software version",
+                "target": "https://185.131.53.20",
+                "remediation": "Remove or obscure the 'Server' response header in your web server config.",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control / Info Disclosure",
+                "_module": "web"
+              },
+              {
+                "severity": "high",
+                "title": "Invalid or Self-Signed SSL Certificate",
+                "description": "185.131.53.20 has an invalid or self-signed SSL certificate. Browsers will show security warnings.",
+                "target": "https://185.131.53.20",
+                "remediation": "Install a valid SSL certificate from a trusted Certificate Authority (e.g., Let's Encrypt).",
+                "cvss": 7.0,
+                "module": "web",
+                "_module": "web"
+              },
+              {
+                "severity": "critical",
+                "title": "Sensitive Path Accessible: /.git/HEAD",
+                "description": "https://185.131.53.20/.git/HEAD returned HTTP 200. Git repository exposed - source code may be accessible",
+                "target": "https://185.131.53.20",
+                "path": "/.git/HEAD",
+                "status_code": 200,
+                "remediation": "Restrict access to '/.git/HEAD' via web server config or .htaccess rules.",
+                "cvss": 9.5,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "critical",
+                "title": "Sensitive Path Accessible: /.env",
+                "description": "https://185.131.53.20/.env returned HTTP 200. .env file exposed - may contain credentials and API keys",
+                "target": "https://185.131.53.20",
+                "path": "/.env",
+                "status_code": 200,
+                "remediation": "Restrict access to '/.env' via web server config or .htaccess rules.",
+                "cvss": 9.5,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Sensitive Path Accessible: /wp-admin/",
+                "description": "https://185.131.53.20/wp-admin/ returned HTTP 200. WordPress admin panel exposed",
+                "target": "https://185.131.53.20",
+                "path": "/wp-admin/",
+                "status_code": 200,
+                "remediation": "Restrict access to '/wp-admin/' via web server config or .htaccess rules.",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Sensitive Path Accessible: /admin/",
+                "description": "https://185.131.53.20/admin/ returned HTTP 200. Admin panel path exposed",
+                "target": "https://185.131.53.20",
+                "path": "/admin/",
+                "status_code": 200,
+                "remediation": "Restrict access to '/admin/' via web server config or .htaccess rules.",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "high",
+                "title": "Sensitive Path Accessible: /phpmyadmin/",
+                "description": "https://185.131.53.20/phpmyadmin/ returned HTTP 200. phpMyAdmin exposed to public",
+                "target": "https://185.131.53.20",
+                "path": "/phpmyadmin/",
+                "status_code": 200,
+                "remediation": "Restrict access to '/phpmyadmin/' via web server config or .htaccess rules.",
+                "cvss": 7.5,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "high",
+                "title": "Sensitive Path Accessible: /backup/",
+                "description": "https://185.131.53.20/backup/ returned HTTP 200. Backup directory may be publicly accessible",
+                "target": "https://185.131.53.20",
+                "path": "/backup/",
+                "status_code": 200,
+                "remediation": "Restrict access to '/backup/' via web server config or .htaccess rules.",
+                "cvss": 7.5,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Sensitive Path Accessible: /.htaccess",
+                "description": "https://185.131.53.20/.htaccess returned HTTP 200. Apache config file accessible",
+                "target": "https://185.131.53.20",
+                "path": "/.htaccess",
+                "status_code": 200,
+                "remediation": "Restrict access to '/.htaccess' via web server config or .htaccess rules.",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "high",
+                "title": "Sensitive Path Accessible: /config.php",
+                "description": "https://185.131.53.20/config.php returned HTTP 200. Configuration file may be publicly accessible",
+                "target": "https://185.131.53.20",
+                "path": "/config.php",
+                "status_code": 200,
+                "remediation": "Restrict access to '/config.php' via web server config or .htaccess rules.",
+                "cvss": 7.5,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "medium",
+                "title": "Sensitive Path Accessible: /server-status",
+                "description": "https://185.131.53.20/server-status returned HTTP 200. Apache server-status exposed",
+                "target": "https://185.131.53.20",
+                "path": "/server-status",
+                "status_code": 200,
+                "remediation": "Restrict access to '/server-status' via web server config or .htaccess rules.",
+                "cvss": 5.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "info",
+                "title": "Sensitive Path Accessible: /robots.txt",
+                "description": "https://185.131.53.20/robots.txt returned HTTP 200. robots.txt can reveal hidden paths",
+                "target": "https://185.131.53.20",
+                "path": "/robots.txt",
+                "status_code": 200,
+                "remediation": "Restrict access to '/robots.txt' via web server config or .htaccess rules.",
+                "cvss": 0.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Sensitive Path Accessible: /.DS_Store",
+                "description": "https://185.131.53.20/.DS_Store returned HTTP 200. macOS DS_Store file leaks directory structure",
+                "target": "https://185.131.53.20",
+                "path": "/.DS_Store",
+                "status_code": 200,
+                "remediation": "Restrict access to '/.DS_Store' via web server config or .htaccess rules.",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "low",
+                "title": "Sensitive Path Accessible: /crossdomain.xml",
+                "description": "https://185.131.53.20/crossdomain.xml returned HTTP 200. Flash cross-domain policy file present",
+                "target": "https://185.131.53.20",
+                "path": "/crossdomain.xml",
+                "status_code": 200,
+                "remediation": "Restrict access to '/crossdomain.xml' via web server config or .htaccess rules.",
+                "cvss": 2.5,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "info",
+                "title": "Sensitive Path Accessible: /api/v1/",
+                "description": "https://185.131.53.20/api/v1/ returned HTTP 200. API endpoint discovered",
+                "target": "https://185.131.53.20",
+                "path": "/api/v1/",
+                "status_code": 200,
+                "remediation": "Restrict access to '/api/v1/' via web server config or .htaccess rules.",
+                "cvss": 0.0,
+                "module": "web",
+                "category": "OWASP A01: Broken Access Control",
+                "_module": "web"
+              },
+              {
+                "severity": "critical",
+                "title": "SSLv2 Enabled",
+                "description": "SSLv2 is enabled on 185.131.53.20. This protocol is completely broken.",
+                "target": "https://185.131.53.20",
+                "remediation": "Disable SSLv2 immediately.",
+                "cvss": 9.8,
+                "module": "web",
+                "_module": "web"
+              },
+              {
+                "severity": "critical",
+                "title": "Heartbleed (CVE-2014-0160) Detected",
+                "description": "185.131.53.20 is vulnerable to Heartbleed.",
+                "target": "https://185.131.53.20",
+                "remediation": "Upgrade OpenSSL immediately and rotate all certificates and private keys.",
+                "cvss": 9.8,
+                "module": "web",
+                "_module": "web"
+              }
+            ]
+          }
+        }
+      ],
+      "status": "complete"
+    }
+  },
+  "summary": {
+    "critical": 4,
+    "high": 5,
+    "medium": 4,
+    "low": 5,
+    "info": 2,
+    "total": 20
+  },
+  "errors": [],
+  "duration_seconds": 246
+}

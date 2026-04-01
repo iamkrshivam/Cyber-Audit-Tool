@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.95 scan initiated Tue Mar  3 14:11:37 2026 as: nmap -T4 -sV -sC -&#45;open -p 1-10000 -&#45;script vuln,default,safe -oX /home/shivam/Desktop/cyberaudit/clients/uptoskills/scans/nmap_185.131.53.20.xml 185.131.53.20 -->
+<nmaprun scanner="nmap" args="nmap -T4 -sV -sC -&#45;open -p 1-10000 -&#45;script vuln,default,safe -oX /home/shivam/Desktop/cyberaudit/clients/uptoskills/scans/nmap_185.131.53.20.xml 185.131.53.20" start="1772527297" startstr="Tue Mar  3 14:11:37 2026" version="7.95" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="10000" services="1-10000"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<prescript><script id="http-robtex-shared-ns" output="*TEMPORARILY DISABLED* due to changes in Robtex&apos;s API. See https://www.robtex.com/api/"/><script id="targets-asn" output="&#xa;  targets-asn.asn is a mandatory parameter&#xa;"/><script id="hostmap-robtex" output="*TEMPORARILY DISABLED* due to changes in Robtex&apos;s API. See https://www.robtex.com/api/"/></prescript><hosthint><status state="up" reason="unknown-response" reason_ttl="0"/>
+<address addr="185.131.53.20" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+</hosthint>

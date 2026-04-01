@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security Audit Report — Acme Corporation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f8fafc; color: #1e293b; }
+    
+    /* Cover Page */
+    .cover { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #0f172a 100%);
+              color: white; padding: 80px 60px; min-height: 300px; position: relative; overflow: hidden; }
+    .cover::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px;
+                       background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, transparent 70%); }
+    .cover-logo { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; 
+                   color: #60a5fa; margin-bottom: 40px; font-weight: 600; }
+    .cover-title { font-size: 42px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+    .cover-subtitle { font-size: 20px; color: #94a3b8; margin-bottom: 40px; }
+    .cover-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+    .cover-meta-item { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+                         border-radius: 8px; padding: 16px 20px; }
+    .cover-meta-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #64748b; margin-bottom: 4px; }
+    .cover-meta-value { font-size: 16px; font-weight: 600; color: #e2e8f0; }
+    
+    /* Main Content */
+    .container { max-width: 1100px; margin: 0 auto; padding: 40px 30px; }
+    
+    /* Risk Score Widget */
+    .risk-widget { display: flex; align-items: center; gap: 30px; background: white;
+                     border-radius: 16px; padding: 30px; margin: 30px 0;
+                     box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e2e8f0; }
+    .risk-score-circle { width: 120px; height: 120px; border-radius: 50%;
+                           background: conic-gradient(#dc2626 100%, #e2e8f0 0%);
+                           display: flex; align-items: center; justify-content: center;
+                           flex-shrink: 0; }
+    .risk-score-inner { width: 90px; height: 90px; border-radius: 50%; background: white;
+                          display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .risk-score-num { font-size: 26px; font-weight: 800; color: #dc2626; }
+    .risk-score-label { font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+    .risk-rating-label { font-size: 28px; font-weight: 700; color: #dc2626; }
+    .risk-desc { color: #64748b; margin-top: 6px; }
+
+    /* Severity Summary Cards */
+    .summary-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 30px 0; }
+    .sev-card { background: white; border-radius: 12px; padding: 20px; text-align: center;
+                  box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-top: 4px solid; }
+    .sev-count { font-size: 36px; font-weight: 800; line-height: 1; }
+    .sev-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #64748b; margin-top: 6px; }
+
+    /* Section headers */
+    h2 { font-size: 22px; font-weight: 700; color: #0f172a; margin: 40px 0 20px;
+           padding-bottom: 12px; border-bottom: 2px solid #e2e8f0; }
+    h3 { font-size: 16px; font-weight: 600; color: #374151; margin: 20px 0 10px; }
+
+    /* Findings */
+    .finding { background: white; border-radius: 12px; margin-bottom: 16px;
+                 border: 1px solid #e2e8f0; overflow: hidden;
+                 box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .finding-header { display: flex; align-items: center; padding: 16px 20px; gap: 14px; cursor: pointer; }
+    .finding-header:hover { background: #f8fafc; }
+    .badge { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px;
+               font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+               color: white; white-space: nowrap; }
+    .finding-num { font-size: 13px; color: #94a3b8; font-weight: 600; min-width: 30px; }
+    .finding-title { font-size: 15px; font-weight: 600; color: #1e293b; flex: 1; }
+    .finding-meta { display: flex; gap: 10px; align-items: center; }
+    .finding-target { font-size: 11px; color: #64748b; background: #f1f5f9; 
+                        padding: 3px 8px; border-radius: 4px; font-family: monospace; }
+    .cvss-badge { font-size: 11px; font-weight: 700; color: #374151; background: #f1f5f9;
+                    padding: 3px 8px; border-radius: 4px; }
+    .finding-body { padding: 0 20px 20px; border-top: 1px solid #f1f5f9; }
+    .finding-body p { color: #475569; line-height: 1.6; margin: 12px 0 8px; font-size: 14px; }
+    .finding-body .label { font-size: 11px; font-weight: 700; text-transform: uppercase;
+                             letter-spacing: 1px; color: #94a3b8; margin-top: 16px; }
+    .remediation { background: #f0fdf4; border-left: 3px solid #22c55e; border-radius: 0 8px 8px 0;
+                     padding: 12px 16px; margin-top: 8px; font-size: 13px; color: #166534; line-height: 1.5; }
+
+    /* Info table */
+    .info-table { width: 100%; border-collapse: collapse; background: white;
+                    border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .info-table td { padding: 12px 20px; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .info-table td:first-child { font-weight: 600; color: #374151; width: 200px; background: #f8fafc; }
+    .info-table tr:last-child td { border-bottom: none; }
+
+    /* Module tags */
+    .module-tag { display: inline-block; background: #dbeafe; color: #1d4ed8; font-size: 10px;
+                    font-weight: 600; padding: 2px 8px; border-radius: 4px; text-transform: uppercase;
+                    letter-spacing: 0.5px; }
+
+    /* Footer */
+    .footer { text-align: center; color: #94a3b8; font-size: 12px; margin-top: 60px;
+                padding: 30px; border-top: 1px solid #e2e8f0; }
+
+    .errors-section { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 8px;
+                         padding: 16px; margin: 20px 0; }
+    .errors-section h3 { color: #c2410c; margin-bottom: 8px; }
+    .errors-section li { color: #9a3412; font-size: 13px; margin-left: 16px; }
+
+    @media print {
+      body { background: white; }
+      .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .finding { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="cover-logo">🛡️ CyberAudit Pro — Confidential Security Report</div>
+  <div class="cover-title">Cybersecurity Audit Report</div>
+  <div class="cover-subtitle">Acme Corporation</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Audit Date</div>
+      <div class="cover-meta-value">March 03, 2026 at 08:34</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Targets Assessed</div>
+      <div class="cover-meta-value">192.168.1.10, acme.com</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Modules Run</div>
+      <div class="cover-meta-value">Network, Web, Host, Credentials, Cloud</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="cover-meta-label">Total Findings</div>
+      <div class="cover-meta-value">35 Issues Identified</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Risk Score -->
+  <div class="risk-widget">
+    <div class="risk-score-circle">
+      <div class="risk-score-inner">
+        <div class="risk-score-num">100</div>
+        <div class="risk-score-label">/ 100</div>
+      </div>
+    </div>
+    <div>
+      <div class="risk-rating-label">Critical Risk</div>
+      <div class="risk-desc">Overall risk score based on identified vulnerabilities and their severity ratings.</div>
+    </div>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-grid">
+    <div class="sev-card" style="border-color: #dc2626;">
+      <div class="sev-count" style="color:#dc2626;">3</div>
+      <div class="sev-label">Critical</div>
+    </div>
+    <div class="sev-card" style="border-color: #ea580c;">
+      <div class="sev-count" style="color:#ea580c;">7</div>
+      <div class="sev-label">High</div>
+    </div>
+    <div class="sev-card" style="border-color: #ca8a04;">
+      <div class="sev-count" style="color:#ca8a04;">12</div>
+      <div class="sev-label">Medium</div>
+    </div>
+    <div class="sev-card" style="border-color: #16a34a;">
+      <div class="sev-count" style="color:#16a34a;">8</div>
+      <div class="sev-label">Low</div>
+    </div>
+    <div class="sev-card" style="border-color: #2563eb;">
+      <div class="sev-count" style="color:#2563eb;">5</div>
+      <div class="sev-label">Info</div>
+    </div>
+  </div>
+
+  <!-- Engagement Info -->
+  <h2>📋 Engagement Details</h2>
+  <table class="info-table">
+    <tr><td>Client</td><td>Acme Corporation</td></tr>
+    <tr><td>Client ID</td><td>acme_corp</td></tr>
+    <tr><td>Targets</td><td>192.168.1.10, acme.com</td></tr>
+    <tr><td>Audit Started</td><td>2026-03-03T08:34:13.284456</td></tr>
+    <tr><td>Audit Completed</td><td>2026-03-03T08:34:13.284465</td></tr>
+    <tr><td>Duration</td><td>347s (5m 47s)</td></tr>
+    <tr><td>Modules</td><td>Network, Web, Host, Credentials, Cloud</td></tr>
+    <tr><td>Contact</td><td>security@acme.com</td></tr>
+    <tr><td>Report Generated By</td><td>CyberAudit Pro</td></tr>
+  </table>
+
+  
+
+  <!-- Findings -->
+  <h2>🔍 Vulnerability Findings (19 Total)</h2>
+  
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#001</span>
+        <span class="badge" style="background:#dc2626;">🔴 CRITICAL</span>
+        <span class="finding-title">SMB Port 445 Exposed to Internet</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">network</span>
+          <span class="cvss-badge">CVSS 9.8</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">192.168.1.10</div>
+        <div class="label">Description</div>
+        <p>SMB port 445 is exposed on 192.168.1.10. This is associated with EternalBlue and ransomware attacks.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Block port 445 at the perimeter firewall. Apply MS17-010 patch.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#002</span>
+        <span class="badge" style="background:#dc2626;">🔴 CRITICAL</span>
+        <span class="finding-title">Redis Unauthenticated Access: 192.168.1.10</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">network</span>
+          <span class="cvss-badge">CVSS 9.8</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">192.168.1.10</div>
+        <div class="label">Description</div>
+        <p>Redis on 192.168.1.10:6379 is accessible without authentication. Data exfiltration and RCE are possible.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Set requirepass in redis.conf. Bind Redis to 127.0.0.1 only.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#003</span>
+        <span class="badge" style="background:#dc2626;">🔴 CRITICAL</span>
+        <span class="finding-title">Git Repository Exposed: /.git/HEAD</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">web</span>
+          <span class="cvss-badge">CVSS 9.5</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        <div style="margin-bottom:6px;"><span class="finding-target">OWASP A01: Broken Access Control</span></div>
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">acme.com</div>
+        <div class="label">Description</div>
+        <p>The .git directory is publicly accessible at https://acme.com/.git/HEAD. Source code can be extracted.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Remove .git from web root. Add deny rules to web server config.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#004</span>
+        <span class="badge" style="background:#ea580c;">🟠 HIGH</span>
+        <span class="finding-title">Telnet Port 23 Open</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">network</span>
+          <span class="cvss-badge">CVSS 8.8</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">192.168.1.10</div>
+        <div class="label">Description</div>
+        <p>Telnet is running on 192.168.1.10:23. All communications are transmitted in plaintext.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Disable Telnet. Use SSH for all remote administration.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#005</span>
+        <span class="badge" style="background:#ea580c;">🟠 HIGH</span>
+        <span class="finding-title">RDP Port 3389 Publicly Accessible</span>
+        <div class="finding-meta">
+          <span class="finding-target">📋 CVE-2019-0708</span>
+          <span class="module-tag">network</span>
+          <span class="cvss-badge">CVSS 9.8</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">192.168.1.10</div>
+        <div class="label">Description</div>
+        <p>Remote Desktop Protocol is exposed on 192.168.1.10. Vulnerable to brute force and BlueKeep (CVE-2019-0708).</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Restrict RDP access via VPN. Enable NLA. Apply latest Windows patches.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#006</span>
+        <span class="badge" style="background:#ea580c;">🟠 HIGH</span>
+        <span class="finding-title">Missing Security Header: Content-Security-Policy</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">web</span>
+          <span class="cvss-badge">CVSS 7.0</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        <div style="margin-bottom:6px;"><span class="finding-target">OWASP A05: Security Misconfiguration</span></div>
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">acme.com</div>
+        <div class="label">Description</div>
+        <p>acme.com does not set Content-Security-Policy. XSS attacks may execute arbitrary JavaScript.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Add header: Content-Security-Policy: default-src 'self'</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#007</span>
+        <span class="badge" style="background:#ea580c;">🟠 HIGH</span>
+        <span class="finding-title">Missing Security Header: Strict-Transport-Security</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">web</span>
+          <span class="cvss-badge">CVSS 7.0</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">acme.com</div>
+        <div class="label">Description</div>
+        <p>HSTS is not configured on acme.com. SSL stripping attacks are possible.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Add HSTS header: Strict-Transport-Security: max-age=31536000; includeSubDomains</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#008</span>
+        <span class="badge" style="background:#ea580c;">🟠 HIGH</span>
+        <span class="finding-title">SSH Root Login Permitted</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">host</span>
+          <span class="cvss-badge">CVSS 8.0</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">localhost</div>
+        <div class="label">Description</div>
+        <p>PermitRootLogin is set to yes in /etc/ssh/sshd_config. Direct root login over SSH is possible.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Set PermitRootLogin no in sshd_config and restart SSH.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#009</span>
+        <span class="badge" style="background:#ea580c;">🟠 HIGH</span>
+        <span class="finding-title">SSH Password Authentication Enabled</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">host</span>
+          <span class="cvss-badge">CVSS 7.5</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">localhost</div>
+        <div class="label">Description</div>
+        <p>Password authentication is enabled on SSH. Brute force attacks are possible.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Set PasswordAuthentication no. Use key-based authentication only.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#010</span>
+        <span class="badge" style="background:#ea580c;">🟠 HIGH</span>
+        <span class="finding-title">No Active Firewall Detected</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">host</span>
+          <span class="cvss-badge">CVSS 7.0</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">localhost</div>
+        <div class="label">Description</div>
+        <p>No host-based firewall (ufw/iptables) is active on the system.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Enable ufw: sudo ufw enable. Configure allow rules for necessary ports only.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#011</span>
+        <span class="badge" style="background:#ea580c;">🟠 HIGH</span>
+        <span class="finding-title">Potential Credentials in ~/.bash_history</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">credentials</span>
+          <span class="cvss-badge">CVSS 7.5</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">localhost</div>
+        <div class="label">Description</div>
+        <p>Password patterns found in shell history file.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Clear history: history -c. Use secrets manager for credentials.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#012</span>
+        <span class="badge" style="background:#ea580c;">🟠 HIGH</span>
+        <span class="finding-title">No SPF Record: acme.com</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">cloud</span>
+          <span class="cvss-badge">CVSS 7.0</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        <div style="margin-bottom:6px;"><span class="finding-target">Email Security</span></div>
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">acme.com</div>
+        <div class="label">Description</div>
+        <p>acme.com has no SPF record. Email spoofing in the name of this domain is possible.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Add TXT record: v=spf1 mx ~all</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#013</span>
+        <span class="badge" style="background:#ea580c;">🟠 HIGH</span>
+        <span class="finding-title">No DMARC Record: acme.com</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">cloud</span>
+          <span class="cvss-badge">CVSS 7.0</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        <div style="margin-bottom:6px;"><span class="finding-target">Email Security</span></div>
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">acme.com</div>
+        <div class="label">Description</div>
+        <p>acme.com has no DMARC policy. Email authentication enforcement is missing.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Add _dmarc TXT record: v=DMARC1; p=quarantine; rua=mailto:dmarc@acme.com</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#014</span>
+        <span class="badge" style="background:#ca8a04;">🟡 MEDIUM</span>
+        <span class="finding-title">Server Version Disclosure via Header</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">web</span>
+          <span class="cvss-badge">CVSS 5.3</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">acme.com</div>
+        <div class="label">Description</div>
+        <p>acme.com exposes Server: Apache/2.4.41. Attackers can target known vulnerabilities for this version.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Set ServerTokens Prod in Apache config to hide version info.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#015</span>
+        <span class="badge" style="background:#ca8a04;">🟡 MEDIUM</span>
+        <span class="finding-title">Cookie Missing Secure Flag</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">web</span>
+          <span class="cvss-badge">CVSS 5.0</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        <div style="margin-bottom:6px;"><span class="finding-target">OWASP A05: Security Misconfiguration</span></div>
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">acme.com</div>
+        <div class="label">Description</div>
+        <p>Session cookie at acme.com missing the Secure flag. May be transmitted over HTTP connections.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Set Secure flag on all session cookies.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#016</span>
+        <span class="badge" style="background:#ca8a04;">🟡 MEDIUM</span>
+        <span class="finding-title">47 Pending System Updates</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">host</span>
+          <span class="cvss-badge">CVSS 6.0</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">localhost</div>
+        <div class="label">Description</div>
+        <p>The system has 47 packages with pending updates including security patches.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Run: sudo apt update &amp;&amp; sudo apt upgrade -y</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#017</span>
+        <span class="badge" style="background:#ca8a04;">🟡 MEDIUM</span>
+        <span class="finding-title">No Minimum Password Length Enforced</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">credentials</span>
+          <span class="cvss-badge">CVSS 5.0</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">localhost</div>
+        <div class="label">Description</div>
+        <p>PAM is not configured to enforce minimum password length.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Configure pam_pwquality with minlen=12 in /etc/pam.d/common-password.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#018</span>
+        <span class="badge" style="background:#ca8a04;">🟡 MEDIUM</span>
+        <span class="finding-title">No DKIM Record Found: acme.com</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">cloud</span>
+          <span class="cvss-badge">CVSS 5.0</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">acme.com</div>
+        <div class="label">Description</div>
+        <p>No DKIM record found for acme.com. Email authenticity cannot be cryptographically verified.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Configure DKIM signing with your mail provider.</div>
+      </div>
+    </div>
+    <div class="finding">
+      <div class="finding-header">
+        <span class="finding-num">#019</span>
+        <span class="badge" style="background:#16a34a;">🟢 LOW</span>
+        <span class="finding-title">DNSSEC Not Configured: acme.com</span>
+        <div class="finding-meta">
+          
+          <span class="module-tag">cloud</span>
+          <span class="cvss-badge">CVSS 3.7</span>
+        </div>
+      </div>
+      <div class="finding-body">
+        
+        <div class="label">Target</div><div class="finding-target" style="display:inline-block;margin:4px 0;">acme.com</div>
+        <div class="label">Description</div>
+        <p>acme.com does not have DNSSEC enabled.</p>
+        <div class="label">Remediation</div>
+        <div class="remediation">✅ Enable DNSSEC with your domain registrar.</div>
+      </div>
+    </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p><strong>CyberAudit Pro</strong> — Confidential Security Audit Report</p>
+    <p style="margin-top:6px;">This report contains sensitive security information. Handle with care and distribute on a need-to-know basis only.</p>
+    <p style="margin-top:6px;">Generated: March 03, 2026 at 08:34</p>
+  </div>
+
+</div>
+</body>
+</html>
